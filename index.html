@@ -214,7 +214,6 @@ h1:focus,h2:focus{outline:none}
 .phone .ui-nav .ui-b{white-space:normal;line-height:1.15}
 .phone .ui-nav .vh{display:none}
 .phone.m-scene .ui-nav #back{grid-column:1 / -1}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 #nextpane{position:fixed;inset:0;z-index:100;background:var(--green);display:flex;flex-direction:column}
 #nextpane .np-bar{padding:10px 16px;flex:none}
 #nextpane iframe{flex:1;width:100%;border:0;background:var(--green)}
@@ -732,7 +731,7 @@ boot();
 (function(){
 "use strict";
 var Q2 = new URLSearchParams(location.search);
-var RM = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || Q2.has('still');
+var RM = Q2.has('still'); /* Jacob, 2 Dec: the film plays in full motion once he presses Play, like a video, even with Reduce Motion on */
 function $(s){ return document.querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
